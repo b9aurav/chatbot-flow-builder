@@ -3,12 +3,18 @@
  * This file contains helper functions and utilities used throughout the app
  */
 
+// Export the NodeTypeRegistry
+export { NodeTypeRegistry, nodeTypeRegistry } from './NodeTypeRegistry';
+
+// Export validation utilities
+export * from './validation';
+
 /**
  * Generates a unique identifier for nodes and edges
  * @returns A unique string identifier
  */
 export const generateId = (): string => {
-  return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  return `${Date.now()}-${Math.random().toString(36).substring(2, 11)}`;
 };
 
 /**

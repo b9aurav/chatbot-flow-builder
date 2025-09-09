@@ -22,6 +22,22 @@ export interface TextNode extends Node {
 }
 
 /**
+ * Custom edge interface for flow connections
+ */
+export interface FlowEdge {
+  id: string;
+  source: string;
+  target: string;
+  sourceHandle?: string;
+  targetHandle?: string;
+  type?: string;
+  animated?: boolean;
+  style?: React.CSSProperties;
+  className?: string;
+  data?: any;
+}
+
+/**
  * Application state interface
  */
 export interface AppState {
@@ -50,3 +66,33 @@ export interface Position {
   x: number;
   y: number;
 }
+
+/**
+ * Node type registry interface for managing extensible node types
+ */
+export interface INodeTypeRegistry {
+  register(config: NodeTypeConfig): void;
+  getNodeTypes(): NodeTypeConfig[];
+  getNodeType(type: string): NodeTypeConfig | undefined;
+  createNode(type: string, position: Position): Node;
+}
+
+/**
+ * Validation error interface
+ */
+export interface ValidationError {
+  type: 'error' | 'warning';
+  message: string;
+  nodeIds?: string[];
+}
+
+/**
+ * Validation result interface
+ */
+export interface ValidationResult {
+  isValid: boolean;
+  errors: ValidationError[];
+}
+
+// Re-export constants for convenience
+export * from '../constants';
