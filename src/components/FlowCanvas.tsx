@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import ReactFlow, {
   Node,
   Edge,
@@ -13,8 +13,10 @@ import ReactFlow, {
   EdgeChange,
   applyNodeChanges,
   applyEdgeChanges,
+  NodeTypes,
 } from 'reactflow';
 import 'reactflow/dist/style.css';
+import TextNode from './TextNode';
 
 interface FlowCanvasProps {
   nodes: Node[];
@@ -35,6 +37,13 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({
   onEdgesChange,
   onNodeSelect,
 }) => {
+  // Define custom node types
+  const nodeTypes: NodeTypes = useMemo(
+    () => ({
+      textMessage: TextNode,
+    }),
+    []
+  );
   // Handle node changes (position, selection, deletion)
   const handleNodesChange = useCallback(
     (changes: NodeChange[]) => {
@@ -96,6 +105,7 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({
         onEdgesChange={handleEdgesChange}
         onConnect={onConnect}
         onPaneClick={onPaneClick}
+        nodeTypes={nodeTypes}
         fitView
         attributionPosition="bottom-left"
       >
