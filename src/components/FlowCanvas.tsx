@@ -50,17 +50,15 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({
       const updatedNodes = applyNodeChanges(changes, nodes);
       onNodesChange(updatedNodes);
 
-      // Handle selection changes
-      const selectionChange = changes.find(change => change.type === 'select');
-      if (selectionChange && 'selected' in selectionChange) {
-        if (selectionChange.selected) {
-          onNodeSelect(selectionChange.id);
+      // Handle selection changes - check if there are any selection-related changes
+      const selectionChanges = changes.filter(change => change.type === 'select');
+      if (selectionChanges.length > 0) {
+        // Find the currently selected node from the updated nodes
+        const selectedNode = updatedNodes.find(node => node.selected);
+        if (selectedNode) {
+          onNodeSelect(selectedNode.id);
         } else {
-          // Check if any nodes are still selected
-          const hasSelectedNode = updatedNodes.some(node => node.selected);
-          if (!hasSelectedNode) {
-            onNodeSelect(null);
-          }
+          onNodeSelect(null);
         }
       }
     },
