@@ -6,6 +6,9 @@
 // Export the NodeTypeRegistry
 export { NodeTypeRegistry, nodeTypeRegistry } from './NodeTypeRegistry';
 
+// Export node type setup utilities
+export * from './nodeTypeSetup';
+
 // Export validation utilities
 export * from './validation';
 

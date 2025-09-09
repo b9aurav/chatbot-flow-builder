@@ -11,6 +11,7 @@ import { NodeTypeConfig, Position, INodeTypeRegistry } from '../types';
  */
 export class NodeTypeRegistry implements INodeTypeRegistry {
     private nodeTypes: Map<string, NodeTypeConfig> = new Map();
+    private listeners: Set<() => void> = new Set();
     private static instance: NodeTypeRegistry;
 
     /**
@@ -37,6 +38,7 @@ export class NodeTypeRegistry implements INodeTypeRegistry {
         }
 
         this.nodeTypes.set(config.type, config);
+        this.notifyListeners();
     }
 
     /**
@@ -76,7 +78,6 @@ export class NodeTypeRegistry implements INodeTypeRegistry {
             type: type,
             position: position,
             data: { ...nodeConfig.defaultData },
-            dragHandle: '.drag-handle',
         };
     }
 
@@ -122,6 +123,25 @@ export class NodeTypeRegistry implements INodeTypeRegistry {
      */
     public getCount(): number {
         return this.nodeTypes.size;
+    }
+
+    /**
+     * Add a listener for registry changes
+     * @param listener - Function to call when registry changes
+     * @returns Function to remove the listener
+     */
+    public addListener(listener: () => void): () => void {
+        this.listeners.add(listener);
+        return () => {
+            this.listeners.delete(listener);
+        };
+    }
+
+    /**
+     * Notify all listeners of registry changes
+     */
+    private notifyListeners(): void {
+        this.listeners.forEach(listener => listener());
     }
 }
 

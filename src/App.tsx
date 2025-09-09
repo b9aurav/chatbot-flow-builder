@@ -1,6 +1,7 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { Node, Edge } from 'reactflow';
-import { FlowCanvas } from './components';
+import { FlowCanvas, NodesPanel } from './components';
+import { initializeNodeTypes } from './utils';
 import './App.css';
 
 /**
@@ -12,6 +13,11 @@ function App() {
   const [nodes, setNodes] = useState<Node[]>([]);
   const [edges, setEdges] = useState<Edge[]>([]);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+
+  // Initialize node types on component mount
+  useEffect(() => {
+    initializeNodeTypes();
+  }, []);
 
   // Handle node changes from FlowCanvas
   const handleNodesChange = useCallback((newNodes: Node[]) => {
@@ -34,14 +40,19 @@ function App() {
         <h1>Chatbot Flow Builder</h1>
       </header>
       <main className="app-main">
-        <div className="flow-container">
-          <FlowCanvas
-            nodes={nodes}
-            edges={edges}
-            onNodesChange={handleNodesChange}
-            onEdgesChange={handleEdgesChange}
-            onNodeSelect={handleNodeSelect}
-          />
+        <div className="app-layout">
+          <aside className="app-sidebar">
+            <NodesPanel />
+          </aside>
+          <div className="flow-container">
+            <FlowCanvas
+              nodes={nodes}
+              edges={edges}
+              onNodesChange={handleNodesChange}
+              onEdgesChange={handleEdgesChange}
+              onNodeSelect={handleNodeSelect}
+            />
+          </div>
         </div>
       </main>
     </div>

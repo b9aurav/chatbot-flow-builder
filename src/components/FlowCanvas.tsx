@@ -1,11 +1,9 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useRef } from 'react';
 import ReactFlow, {
   Node,
   Edge,
   addEdge,
   Connection,
-  useNodesState,
-  useEdgesState,
   Controls,
   Background,
   BackgroundVariant,
@@ -14,9 +12,11 @@ import ReactFlow, {
   applyNodeChanges,
   applyEdgeChanges,
   NodeTypes,
+  ReactFlowInstance,
 } from 'reactflow';
 import 'reactflow/dist/style.css';
-import TextNode from './TextNode';
+import { nodeTypeRegistry } from '../utils/NodeTypeRegistry';
+import { getReactFlowNodeTypes } from '../utils/nodeTypeSetup';
 
 interface FlowCanvasProps {
   nodes: Node[];
@@ -37,13 +37,11 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({
   onEdgesChange,
   onNodeSelect,
 }) => {
-  // Define custom node types
-  const nodeTypes: NodeTypes = useMemo(
-    () => ({
-      textMessage: TextNode,
-    }),
-    []
-  );
+  const reactFlowWrapper = useRef<HTMLDivElement>(null);
+  const [reactFlowInstance, setReactFlowInstance] = React.useState<ReactFlowInstance | null>(null);
+
+  // Define custom node types from registry
+  const nodeTypes: NodeTypes = useMemo(() => getReactFlowNodeTypes(), []);
   // Handle node changes (position, selection, deletion)
   const handleNodesChange = useCallback(
     (changes: NodeChange[]) => {
@@ -96,8 +94,53 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({
     onNodeSelect(null);
   }, [onNodeSelect]);
 
+  // Handle drag over event for drop zone
+  const onDragOver = useCallback((event: React.DragEvent) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+  }, []);
+
+  // Handle drop event to create new nodes
+  const onDrop = useCallback(
+    (event: React.DragEvent) => {
+      event.preventDefault();
+
+      const reactFlowBounds = reactFlowWrapper.current?.getBoundingClientRect();
+      const nodeType = event.dataTransfer.getData('application/reactflow');
+
+      // Check if the dropped element is a valid node type
+      if (typeof nodeType === 'undefined' || !nodeType || !reactFlowBounds) {
+        return;
+      }
+
+      // Calculate position relative to the ReactFlow canvas
+      const position = reactFlowInstance?.project({
+        x: event.clientX - reactFlowBounds.left,
+        y: event.clientY - reactFlowBounds.top,
+      });
+
+      if (!position) {
+        return;
+      }
+
+      // Create new node using the registry
+      try {
+        const newNode = nodeTypeRegistry.createNode(nodeType, position);
+        const updatedNodes = [...nodes, newNode];
+        onNodesChange(updatedNodes);
+      } catch (error) {
+        console.error('Failed to create node:', error);
+      }
+    },
+    [reactFlowInstance, nodes, onNodesChange]
+  );
+
   return (
-    <div className="flow-canvas" style={{ width: '100%', height: '100%' }}>
+    <div 
+      className="flow-canvas" 
+      style={{ width: '100%', height: '100%' }}
+      ref={reactFlowWrapper}
+    >
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -105,6 +148,9 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({
         onEdgesChange={handleEdgesChange}
         onConnect={onConnect}
         onPaneClick={onPaneClick}
+        onInit={setReactFlowInstance}
+        onDrop={onDrop}
+        onDragOver={onDragOver}
         nodeTypes={nodeTypes}
         fitView
         attributionPosition="bottom-left"
