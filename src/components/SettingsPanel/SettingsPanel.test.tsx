@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { Node } from 'reactflow';
 import SettingsPanel from './SettingsPanel';
-import { TextNodeData } from '../types';
+import { TextNodeData } from '../../types';
 
 const mockNode: Node<TextNodeData> = {
   id: 'test-node-1',

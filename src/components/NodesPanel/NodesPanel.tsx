@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { NodeTypeConfig } from '../types';
-import { nodeTypeRegistry } from '../utils/NodeTypeRegistry';
+import { NodeTypeConfig } from '../../types';
+import { nodeTypeRegistry } from '../../utils/NodeTypeRegistry';
 import './NodesPanel.css';
 
 /**

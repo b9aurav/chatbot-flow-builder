@@ -1,8 +1,8 @@
 import React from 'react';
 import { Node } from 'reactflow';
-import { TextNodeData } from '../types';
-import NodesPanel from './NodesPanel';
-import SettingsPanel from './SettingsPanel';
+import { TextNodeData } from '../../types';
+import NodesPanel from '../NodesPanel/NodesPanel';
+import SettingsPanel from '../SettingsPanel/SettingsPanel';
 import './Sidebar.css';
 
 interface SidebarProps {

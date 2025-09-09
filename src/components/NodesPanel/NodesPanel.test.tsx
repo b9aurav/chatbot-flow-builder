@@ -2,12 +2,12 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import NodesPanel from './NodesPanel';
-import { nodeTypeRegistry } from '../utils/NodeTypeRegistry';
-import { NODE_TYPES, DEFAULT_VALUES } from '../constants';
-import TextNode from './TextNode';
+import { nodeTypeRegistry } from '../../utils/NodeTypeRegistry';
+import { NODE_TYPES, DEFAULT_VALUES } from '../../constants';
+import TextNode from '../TextNode/TextNode';
 
 // Mock the NodeTypeRegistry
-jest.mock('../utils/NodeTypeRegistry');
+jest.mock('../../utils/NodeTypeRegistry');
 
 describe('NodesPanel', () => {
   beforeEach(() => {

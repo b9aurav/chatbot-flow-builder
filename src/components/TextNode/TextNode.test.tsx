@@ -1,8 +1,7 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { ReactFlowProvider } from 'reactflow';
 import TextNode from './TextNode';
-import { TextNodeData } from '../types';
+import { TextNodeData } from '../../types';
 
 // Mock React Flow's Handle component
 jest.mock('reactflow', () => ({
@@ -44,7 +43,7 @@ describe('TextNode Component', () => {
 
   it('renders text node with correct content', () => {
     renderTextNode();
-    
+
     expect(screen.getByText('Send Message')).toBeInTheDocument();
     expect(screen.getByText('Hello, World!')).toBeInTheDocument();
     expect(screen.getByTestId('text-node-test-node-1')).toBeInTheDocument();
@@ -55,9 +54,9 @@ describe('TextNode Component', () => {
       ...mockNodeProps,
       data: { text: 'Hello, World!' } as TextNodeData,
     };
-    
+
     renderTextNode(propsWithoutLabel);
-    
+
     expect(screen.getByText('Send Message')).toBeInTheDocument();
   });
 
@@ -66,29 +65,29 @@ describe('TextNode Component', () => {
       ...mockNodeProps,
       data: {} as TextNodeData,
     };
-    
+
     renderTextNode(propsWithoutText);
-    
+
     expect(screen.getByText('Enter your message...')).toBeInTheDocument();
   });
 
   it('applies selected class when node is selected', () => {
     renderTextNode({ selected: true });
-    
+
     const nodeElement = screen.getByTestId('text-node-test-node-1');
     expect(nodeElement).toHaveClass('selected');
   });
 
   it('does not apply selected class when node is not selected', () => {
     renderTextNode({ selected: false });
-    
+
     const nodeElement = screen.getByTestId('text-node-test-node-1');
     expect(nodeElement).not.toHaveClass('selected');
   });
 
   it('renders both source and target handles', () => {
     renderTextNode();
-    
+
     expect(screen.getByTestId('handle-target-target')).toBeInTheDocument();
     expect(screen.getByTestId('handle-source-source')).toBeInTheDocument();
   });
@@ -98,9 +97,9 @@ describe('TextNode Component', () => {
       ...mockNodeProps,
       data: {} as TextNodeData,
     };
-    
+
     renderTextNode(propsWithEmptyData);
-    
+
     expect(screen.getByText('Send Message')).toBeInTheDocument();
     expect(screen.getByText('Enter your message...')).toBeInTheDocument();
   });

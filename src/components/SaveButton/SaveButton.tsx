@@ -1,7 +1,7 @@
 import React from 'react';
 import { Node, Edge } from 'reactflow';
-import { ValidationResult } from '../types';
-import { validateFlow } from '../utils';
+import { ValidationResult } from '../../types';
+import { validateFlow } from '../../utils';
 import './SaveButton.css';
 
 interface SaveButtonProps {

@@ -2,16 +2,16 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { Node } from 'reactflow';
 import Sidebar from './Sidebar';
-import { TextNodeData } from '../types';
+import { TextNodeData } from '../../types';
 
 // Mock the child components
-jest.mock('./NodesPanel', () => {
+jest.mock('../NodesPanel/NodesPanel', () => {
   return function MockNodesPanel() {
     return <div data-testid="nodes-panel">Nodes Panel</div>;
   };
 });
 
-jest.mock('./SettingsPanel', () => {
+jest.mock('../SettingsPanel/SettingsPanel', () => {
   return function MockSettingsPanel({ selectedNode }: { selectedNode: Node<TextNodeData> | null }) {
     return (
       <div data-testid="settings-panel">

@@ -4,7 +4,7 @@
  */
 
 import { nodeTypeRegistry } from './NodeTypeRegistry';
-import TextNode from '../components/TextNode';
+import TextNode from '../components/TextNode/TextNode';
 import { NODE_TYPES, DEFAULT_VALUES } from '../constants';
 
 // Auto-initialize node types when this module is loaded

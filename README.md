@@ -2,20 +2,7 @@
 
 A visual chatbot conversation flow designer built with React and React Flow.
 
-## Features
-
-- Visual drag-and-drop interface for creating chatbot flows
-- Text message nodes with real-time editing
-- Node connection system with validation
-- Extensible architecture for future node types
-- TypeScript support for type safety
-
 ## Getting Started
-
-### Prerequisites
-
-- Node.js (version 16 or higher)
-- npm or yarn package manager
 
 ### Installation
 
@@ -70,10 +57,3 @@ The application follows a modular architecture with:
 - **Utils**: Helper functions and utilities
 - **State Management**: React hooks for state management
 - **Testing**: Comprehensive test coverage with Jest and React Testing Library
-
-## Contributing
-
-1. Follow the existing code style and patterns
-2. Add tests for new functionality
-3. Update documentation as needed
-4. Ensure all tests pass before submitting changes

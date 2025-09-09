@@ -1,6 +1,6 @@
 import React from 'react';
 import { Handle, Position, NodeProps } from 'reactflow';
-import { TextNodeData } from '../types';
+import { TextNodeData } from '../../types';
 import './TextNode.css';
 
 /**

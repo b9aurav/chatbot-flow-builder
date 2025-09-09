@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Node } from 'reactflow';
-import { TextNodeData } from '../types';
+import { TextNodeData } from '../../types';
 import './SettingsPanel.css';
 
 interface SettingsPanelProps {

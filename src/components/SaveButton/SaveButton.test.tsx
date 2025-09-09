@@ -2,14 +2,14 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Node, Edge } from 'reactflow';
 import SaveButton from './SaveButton';
-import { ValidationResult } from '../types';
+import { ValidationResult } from '../../types';
 
 // Mock the validation utility
-jest.mock('../utils', () => ({
+jest.mock('../../utils', () => ({
   validateFlow: jest.fn(),
 }));
 
-import { validateFlow } from '../utils';
+import { validateFlow } from '../../utils';
 const mockValidateFlow = validateFlow as jest.MockedFunction<typeof validateFlow>;
 
 describe('SaveButton', () => {

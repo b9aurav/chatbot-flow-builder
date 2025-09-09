@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import ErrorDisplay from './ErrorDisplay';
-import { ValidationResult } from '../types';
+import { ValidationResult } from '../../types';
 
 describe('ErrorDisplay', () => {
   const mockOnDismiss = jest.fn();

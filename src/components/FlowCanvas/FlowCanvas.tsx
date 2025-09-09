@@ -15,8 +15,8 @@ import ReactFlow, {
   ReactFlowInstance,
 } from 'reactflow';
 import 'reactflow/dist/style.css';
-import { nodeTypeRegistry } from '../utils/NodeTypeRegistry';
-import { getReactFlowNodeTypes } from '../utils/nodeTypeSetup';
+import { nodeTypeRegistry } from '../../utils/NodeTypeRegistry';
+import { getReactFlowNodeTypes } from '../../utils/nodeTypeSetup';
 
 // Create nodeTypes outside component to avoid recreation on each render
 const nodeTypes: NodeTypes = getReactFlowNodeTypes();
