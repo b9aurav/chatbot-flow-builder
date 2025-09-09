@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { Node, Edge } from 'reactflow';
-import { FlowCanvas, NodesPanel } from './components';
+import { FlowCanvas, Sidebar } from './components';
+import { TextNodeData } from './types';
 import { initializeNodeTypes } from './utils';
 import './App.css';
 
@@ -34,6 +35,22 @@ function App() {
     setSelectedNodeId(nodeId);
   }, []);
 
+  // Handle node data updates from SettingsPanel
+  const handleNodeUpdate = useCallback((nodeId: string, data: Partial<TextNodeData>) => {
+    setNodes(currentNodes => 
+      currentNodes.map(node => 
+        node.id === nodeId 
+          ? { ...node, data: { ...node.data, ...data } }
+          : node
+      )
+    );
+  }, []);
+
+  // Get the currently selected node
+  const selectedNode = selectedNodeId 
+    ? nodes.find(node => node.id === selectedNodeId) as Node<TextNodeData> | undefined
+    : null;
+
   return (
     <div className="App">
       <header className="app-header">
@@ -42,7 +59,10 @@ function App() {
       <main className="app-main">
         <div className="app-layout">
           <aside className="app-sidebar">
-            <NodesPanel />
+            <Sidebar
+              selectedNode={selectedNode || null}
+              onNodeUpdate={handleNodeUpdate}
+            />
           </aside>
           <div className="flow-container">
             <FlowCanvas

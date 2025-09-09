@@ -6,3 +6,5 @@
 export { default as FlowCanvas } from './FlowCanvas';
 export { default as TextNode } from './TextNode';
 export { default as NodesPanel } from './NodesPanel';
+export { default as SettingsPanel } from './SettingsPanel';
+export { default as Sidebar } from './Sidebar';
