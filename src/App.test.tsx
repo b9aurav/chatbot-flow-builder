@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
@@ -12,9 +11,9 @@ describe('App Component', () => {
     expect(titleElement).toBeInTheDocument();
   });
 
-  test('renders description text', () => {
+  test('renders flow canvas container', () => {
     render(<App />);
-    const descriptionElement = screen.getByText(/visual chatbot conversation flow designer/i);
-    expect(descriptionElement).toBeInTheDocument();
+    const flowContainer = document.querySelector('.flow-container');
+    expect(flowContainer).toBeInTheDocument();
   });
 });
