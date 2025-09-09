@@ -4,14 +4,12 @@ import { Node } from 'reactflow';
 import SettingsPanel from './SettingsPanel';
 import { TextNodeData } from '../types';
 
-// Mock node data for testing
-const mockTextNode: Node<TextNodeData> = {
+const mockNode: Node<TextNodeData> = {
   id: 'test-node-1',
   type: 'textMessage',
   position: { x: 100, y: 100 },
   data: {
     text: 'Hello World',
-    label: 'Test Label',
   },
 };
 
@@ -21,7 +19,6 @@ const mockEmptyNode: Node<TextNodeData> = {
   position: { x: 200, y: 200 },
   data: {
     text: '',
-    label: '',
   },
 };
 
@@ -29,7 +26,7 @@ describe('SettingsPanel', () => {
   const mockOnNodeUpdate = jest.fn();
 
   beforeEach(() => {
-    mockOnNodeUpdate.mockClear();
+    jest.clearAllMocks();
   });
 
   describe('when no node is selected', () => {
@@ -42,8 +39,9 @@ describe('SettingsPanel', () => {
       );
 
       expect(screen.getByTestId('settings-panel')).toBeInTheDocument();
-      expect(screen.getByText('No node selected')).toBeInTheDocument();
+      expect(screen.getByText('Settings')).toBeInTheDocument();
       expect(screen.getByText('Select a node to edit its properties')).toBeInTheDocument();
+      expect(screen.getByText('No node selected')).toBeInTheDocument();
     });
 
     it('should not call onNodeUpdate when no node is selected', () => {
@@ -62,36 +60,33 @@ describe('SettingsPanel', () => {
     it('should render node settings form', () => {
       render(
         <SettingsPanel
-          selectedNode={mockTextNode}
+          selectedNode={mockNode}
           onNodeUpdate={mockOnNodeUpdate}
         />
       );
 
       expect(screen.getByTestId('settings-panel')).toBeInTheDocument();
       expect(screen.getByText('Node Settings')).toBeInTheDocument();
-      expect(screen.getByTestId('label-input')).toBeInTheDocument();
       expect(screen.getByTestId('text-input')).toBeInTheDocument();
     });
 
     it('should display current node data in form fields', () => {
       render(
         <SettingsPanel
-          selectedNode={mockTextNode}
+          selectedNode={mockNode}
           onNodeUpdate={mockOnNodeUpdate}
         />
       );
 
-      const labelInput = screen.getByTestId('label-input') as HTMLInputElement;
       const textInput = screen.getByTestId('text-input') as HTMLTextAreaElement;
 
-      expect(labelInput.value).toBe('Test Label');
       expect(textInput.value).toBe('Hello World');
     });
 
     it('should display node information', () => {
       render(
         <SettingsPanel
-          selectedNode={mockTextNode}
+          selectedNode={mockNode}
           onNodeUpdate={mockOnNodeUpdate}
         />
       );
@@ -108,10 +103,8 @@ describe('SettingsPanel', () => {
         />
       );
 
-      const labelInput = screen.getByTestId('label-input') as HTMLInputElement;
       const textInput = screen.getByTestId('text-input') as HTMLTextAreaElement;
 
-      expect(labelInput.value).toBe('');
       expect(textInput.value).toBe('');
     });
   });
@@ -120,7 +113,7 @@ describe('SettingsPanel', () => {
     it('should call onNodeUpdate when text is changed', async () => {
       render(
         <SettingsPanel
-          selectedNode={mockTextNode}
+          selectedNode={mockNode}
           onNodeUpdate={mockOnNodeUpdate}
         />
       );
@@ -136,53 +129,19 @@ describe('SettingsPanel', () => {
       });
     });
 
-    it('should call onNodeUpdate when label is changed', async () => {
-      render(
-        <SettingsPanel
-          selectedNode={mockTextNode}
-          onNodeUpdate={mockOnNodeUpdate}
-        />
-      );
-
-      const labelInput = screen.getByTestId('label-input');
-      
-      fireEvent.change(labelInput, { target: { value: 'Updated label' } });
-
-      await waitFor(() => {
-        expect(mockOnNodeUpdate).toHaveBeenCalledWith('test-node-1', {
-          label: 'Updated label',
-        });
-      });
-    });
-
     it('should update local state when text is changed', () => {
       render(
         <SettingsPanel
-          selectedNode={mockTextNode}
+          selectedNode={mockNode}
           onNodeUpdate={mockOnNodeUpdate}
         />
       );
 
       const textInput = screen.getByTestId('text-input') as HTMLTextAreaElement;
       
-      fireEvent.change(textInput, { target: { value: 'New text content' } });
+      fireEvent.change(textInput, { target: { value: 'New text' } });
 
-      expect(textInput.value).toBe('New text content');
-    });
-
-    it('should update local state when label is changed', () => {
-      render(
-        <SettingsPanel
-          selectedNode={mockTextNode}
-          onNodeUpdate={mockOnNodeUpdate}
-        />
-      );
-
-      const labelInput = screen.getByTestId('label-input') as HTMLInputElement;
-      
-      fireEvent.change(labelInput, { target: { value: 'New label' } });
-
-      expect(labelInput.value).toBe('New label');
+      expect(textInput.value).toBe('New text');
     });
   });
 
@@ -190,18 +149,16 @@ describe('SettingsPanel', () => {
     it('should update form fields when selected node changes', () => {
       const { rerender } = render(
         <SettingsPanel
-          selectedNode={mockTextNode}
+          selectedNode={mockNode}
           onNodeUpdate={mockOnNodeUpdate}
         />
       );
 
       // Verify initial values
-      const labelInput = screen.getByTestId('label-input') as HTMLInputElement;
       const textInput = screen.getByTestId('text-input') as HTMLTextAreaElement;
-      expect(labelInput.value).toBe('Test Label');
       expect(textInput.value).toBe('Hello World');
 
-      // Change to different node
+      // Change selected node
       rerender(
         <SettingsPanel
           selectedNode={mockEmptyNode}
@@ -210,22 +167,19 @@ describe('SettingsPanel', () => {
       );
 
       // Verify values updated
-      expect(labelInput.value).toBe('');
       expect(textInput.value).toBe('');
     });
 
     it('should clear form fields when node is deselected', () => {
       const { rerender } = render(
         <SettingsPanel
-          selectedNode={mockTextNode}
+          selectedNode={mockNode}
           onNodeUpdate={mockOnNodeUpdate}
         />
       );
 
       // Verify initial values
-      const labelInput = screen.getByTestId('label-input') as HTMLInputElement;
       const textInput = screen.getByTestId('text-input') as HTMLTextAreaElement;
-      expect(labelInput.value).toBe('Test Label');
       expect(textInput.value).toBe('Hello World');
 
       // Deselect node
@@ -237,7 +191,6 @@ describe('SettingsPanel', () => {
       );
 
       // Should show empty state instead of form
-      expect(screen.queryByTestId('label-input')).not.toBeInTheDocument();
       expect(screen.queryByTestId('text-input')).not.toBeInTheDocument();
       expect(screen.getByText('No node selected')).toBeInTheDocument();
     });
@@ -247,16 +200,12 @@ describe('SettingsPanel', () => {
     it('should have proper labels for form inputs', () => {
       render(
         <SettingsPanel
-          selectedNode={mockTextNode}
+          selectedNode={mockNode}
           onNodeUpdate={mockOnNodeUpdate}
         />
       );
 
-      const labelInput = screen.getByLabelText('Label');
-      const textInput = screen.getByLabelText('Message Text');
-
-      expect(labelInput).toBeInTheDocument();
-      expect(textInput).toBeInTheDocument();
+      expect(screen.getByLabelText('Message Text')).toBeInTheDocument();
     });
 
     it('should have proper placeholder text', () => {
@@ -267,11 +216,8 @@ describe('SettingsPanel', () => {
         />
       );
 
-      const labelInput = screen.getByPlaceholderText('Text Message');
-      const textInput = screen.getByPlaceholderText('Enter your message...');
-
-      expect(labelInput).toBeInTheDocument();
-      expect(textInput).toBeInTheDocument();
+      const textInput = screen.getByTestId('text-input') as HTMLTextAreaElement;
+      expect(textInput.placeholder).toBe('Enter your message...');
     });
   });
 });

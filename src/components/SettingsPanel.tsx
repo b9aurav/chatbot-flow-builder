@@ -19,16 +19,13 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
   className = '',
 }) => {
   const [text, setText] = useState<string>('');
-  const [label, setLabel] = useState<string>('');
 
   // Update local state when selected node changes
   useEffect(() => {
     if (selectedNode) {
       setText(selectedNode.data.text || '');
-      setLabel(selectedNode.data.label || '');
     } else {
       setText('');
-      setLabel('');
     }
   }, [selectedNode]);
 
@@ -42,15 +39,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
     }
   };
 
-  // Handle label input changes with real-time updates
-  const handleLabelChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const newLabel = event.target.value;
-    setLabel(newLabel);
-    
-    if (selectedNode) {
-      onNodeUpdate(selectedNode.id, { label: newLabel });
-    }
-  };
+
 
   // If no node is selected, show empty state
   if (!selectedNode) {
@@ -75,23 +64,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       </div>
       
       <div className="settings-panel-content">
-        <div className="settings-panel-section">
-          <label htmlFor="node-label" className="settings-label">
-            Label
-          </label>
-          <input
-            id="node-label"
-            type="text"
-            value={label}
-            onChange={handleLabelChange}
-            placeholder="Text Message"
-            className="settings-input"
-            data-testid="label-input"
-          />
-          <p className="settings-help">
-            Optional label for the node (defaults to "Text Message")
-          </p>
-        </div>
+
 
         <div className="settings-panel-section">
           <label htmlFor="node-text" className="settings-label">

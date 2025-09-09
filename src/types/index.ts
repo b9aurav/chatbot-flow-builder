@@ -10,7 +10,6 @@ import { Node, Edge } from 'reactflow';
  */
 export interface TextNodeData {
   text: string;
-  label?: string;
 }
 
 /**

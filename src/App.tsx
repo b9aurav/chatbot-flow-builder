@@ -1,8 +1,7 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { Node, Edge } from 'reactflow';
 import { FlowCanvas, Sidebar, SaveButton, ErrorDisplay } from './components';
 import { TextNodeData, ValidationResult } from './types';
-import { initializeNodeTypes } from './utils';
 import './App.css';
 
 /**
@@ -14,14 +13,11 @@ function App() {
   const [nodes, setNodes] = useState<Node[]>([]);
   const [edges, setEdges] = useState<Edge[]>([]);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  
+
   // Validation state management
   const [validationResult, setValidationResult] = useState<ValidationResult | null>(null);
 
-  // Initialize node types on component mount
-  useEffect(() => {
-    initializeNodeTypes();
-  }, []);
+
 
   // Handle node changes from FlowCanvas
   const handleNodesChange = useCallback((newNodes: Node[]) => {
@@ -40,9 +36,9 @@ function App() {
 
   // Handle node data updates from SettingsPanel
   const handleNodeUpdate = useCallback((nodeId: string, data: Partial<TextNodeData>) => {
-    setNodes(currentNodes => 
-      currentNodes.map(node => 
-        node.id === nodeId 
+    setNodes(currentNodes =>
+      currentNodes.map(node =>
+        node.id === nodeId
           ? { ...node, data: { ...node.data, ...data } }
           : node
       )
@@ -66,7 +62,7 @@ function App() {
   }, []);
 
   // Get the currently selected node
-  const selectedNode = selectedNodeId 
+  const selectedNode = selectedNodeId
     ? nodes.find(node => node.id === selectedNodeId) as Node<TextNodeData> | undefined
     : null;
 

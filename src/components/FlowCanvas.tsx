@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useRef } from 'react';
 import ReactFlow, {
   Node,
   Edge,
@@ -17,6 +17,9 @@ import ReactFlow, {
 import 'reactflow/dist/style.css';
 import { nodeTypeRegistry } from '../utils/NodeTypeRegistry';
 import { getReactFlowNodeTypes } from '../utils/nodeTypeSetup';
+
+// Create nodeTypes outside component to avoid recreation on each render
+const nodeTypes: NodeTypes = getReactFlowNodeTypes();
 
 interface FlowCanvasProps {
   nodes: Node[];
@@ -40,14 +43,13 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({
   const reactFlowWrapper = useRef<HTMLDivElement>(null);
   const [reactFlowInstance, setReactFlowInstance] = React.useState<ReactFlowInstance | null>(null);
 
-  // Define custom node types from registry
-  const nodeTypes: NodeTypes = useMemo(() => getReactFlowNodeTypes(), []);
+
   // Handle node changes (position, selection, deletion)
   const handleNodesChange = useCallback(
     (changes: NodeChange[]) => {
       const updatedNodes = applyNodeChanges(changes, nodes);
       onNodesChange(updatedNodes);
-      
+
       // Handle selection changes
       const selectionChange = changes.find(change => change.type === 'select');
       if (selectionChange && 'selected' in selectionChange) {
@@ -136,8 +138,8 @@ const FlowCanvas: React.FC<FlowCanvasProps> = ({
   );
 
   return (
-    <div 
-      className="flow-canvas" 
+    <div
+      className="flow-canvas"
       style={{ width: '100%', height: '100%' }}
       ref={reactFlowWrapper}
     >

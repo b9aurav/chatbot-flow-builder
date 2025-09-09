@@ -69,7 +69,6 @@ export const VALIDATION_MESSAGES = {
 export const DEFAULT_VALUES = {
   TEXT_NODE: {
     text: 'New message',
-    label: 'Text Message',
   },
   POSITION_OFFSET: {
     x: 50,

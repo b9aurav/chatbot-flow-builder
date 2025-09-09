@@ -28,7 +28,6 @@ const mockTextNode: Node<TextNodeData> = {
   position: { x: 100, y: 100 },
   data: {
     text: 'Hello World',
-    label: 'Test Label',
   },
 };
 

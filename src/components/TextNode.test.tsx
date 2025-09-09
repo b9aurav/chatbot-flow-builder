@@ -13,8 +13,8 @@ jest.mock('reactflow', () => ({
     </div>
   ),
   Position: {
-    Top: 'top',
-    Bottom: 'bottom',
+    Left: 'left',
+    Right: 'right',
   },
 }));
 
@@ -24,7 +24,6 @@ const mockNodeProps = {
   position: { x: 0, y: 0 },
   data: {
     text: 'Hello, World!',
-    label: 'Greeting',
   } as TextNodeData,
   selected: false,
   dragging: false,
@@ -46,12 +45,12 @@ describe('TextNode Component', () => {
   it('renders text node with correct content', () => {
     renderTextNode();
     
-    expect(screen.getByText('Greeting')).toBeInTheDocument();
+    expect(screen.getByText('Send Message')).toBeInTheDocument();
     expect(screen.getByText('Hello, World!')).toBeInTheDocument();
     expect(screen.getByTestId('text-node-test-node-1')).toBeInTheDocument();
   });
 
-  it('renders default label when no label provided', () => {
+  it('always renders "Send Message" title', () => {
     const propsWithoutLabel = {
       ...mockNodeProps,
       data: { text: 'Hello, World!' } as TextNodeData,
@@ -59,13 +58,13 @@ describe('TextNode Component', () => {
     
     renderTextNode(propsWithoutLabel);
     
-    expect(screen.getByText('Text Message')).toBeInTheDocument();
+    expect(screen.getByText('Send Message')).toBeInTheDocument();
   });
 
   it('renders placeholder text when no text provided', () => {
     const propsWithoutText = {
       ...mockNodeProps,
-      data: { label: 'Test' } as TextNodeData,
+      data: {} as TextNodeData,
     };
     
     renderTextNode(propsWithoutText);
@@ -102,7 +101,7 @@ describe('TextNode Component', () => {
     
     renderTextNode(propsWithEmptyData);
     
-    expect(screen.getByText('Text Message')).toBeInTheDocument();
+    expect(screen.getByText('Send Message')).toBeInTheDocument();
     expect(screen.getByText('Enter your message...')).toBeInTheDocument();
   });
 });
