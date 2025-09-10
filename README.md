@@ -2,6 +2,8 @@
 
 A visual chatbot conversation flow designer built with React and React Flow.
 
+### [Live Link](https://chatbot-flow-builder-opal-pi.vercel.app/)
+
 ## Getting Started
 
 ### Installation
@@ -57,3 +59,7 @@ The application follows a modular architecture with:
 - **Utils**: Helper functions and utilities
 - **State Management**: React hooks for state management
 - **Testing**: Comprehensive test coverage with Jest and React Testing Library
+
+## Extend New Node
+
+### The Chatbot Flow Builder is designed to be extensible. You can easily add new node types by following these [steps](./EXTEND_NODE_TYPE.md).
