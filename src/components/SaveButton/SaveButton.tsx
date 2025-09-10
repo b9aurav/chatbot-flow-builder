@@ -33,8 +33,6 @@ const SaveButton: React.FC<SaveButtonProps> = ({
     
     // If validation passes, perform save operation
     try {
-      // For now, we'll just log the flow data
-      // In a real application, this would save to a backend or local storage
       console.log('Saving flow:', { nodes, edges });
       
       // Clear any previous validation errors
